@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Canyon Labs &mdash; Web Development, Apps &amp; AI | Southern Utah</title>
+    <meta name="description" content="Red Canyon Labs builds custom websites, web apps, and AI-powered workflows for businesses in St. George, Southern Utah and beyond. Founded by a CTO with 12+ years and $39M+ in exits.">
+    <meta property="og:title" content="Red Canyon Labs &mdash; Web Development, Apps &amp; AI">
+    <meta property="og:description" content="Custom websites, apps, and AI workflows for businesses in Southern Utah and beyond.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://redcanyonlabs.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #dc2626;
+            --orange: #f59e0b;
+            --dark: #0f0f14;
+            --darker: #0a0a0e;
+            --card: #16161e;
+            --card-border: #1f1f2a;
+            --text: #e4e4e7;
+            --text-muted: #71717a;
+            --gradient: linear-gradient(135deg, #dc2626, #f59e0b);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', system-ui, sans-serif; background: var(--dark); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+        /* Nav */
+        nav { position: fixed; top: 0; width: 100%; z-index: 100; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; backdrop-filter: blur(20px); background: rgba(15,15,20,0.85); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .logo { font-weight: 800; font-size: 1.2rem; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--text); }
+        .nav-cta { background: var(--gradient); color: white; padding: 0.55rem 1.4rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.88rem; transition: opacity 0.2s; }
+        .nav-cta:hover { opacity: 0.9; }
+        .hamburger { display: none; background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer; }
+
+        /* Hero */
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8rem 2rem 4rem; position: relative; }
+        .hero::before { content: ''; position: absolute; top: -200px; left: 50%; transform: translateX(-50%); width: 900px; height: 900px; background: radial-gradient(circle, rgba(220,38,38,0.07) 0%, transparent 65%); pointer-events: none; }
+        .hero-content { max-width: 820px; position: relative; z-index: 1; }
+        .badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(220,38,38,0.1); border: 1px solid rgba(220,38,38,0.2); color: var(--red); padding: 0.4rem 1rem; border-radius: 100px; font-size: 0.78rem; font-weight: 600; margin-bottom: 2rem; text-transform: uppercase; letter-spacing: 0.06em; }
+        .badge-dot { width: 6px; height: 6px; background: var(--red); border-radius: 50%; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        h1 { font-size: clamp(2.5rem, 6vw, 4.2rem); font-weight: 900; line-height: 1.08; margin-bottom: 1.5rem; letter-spacing: -0.03em; }
+        h1 .gradient { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-sub { font-size: 1.15rem; color: var(--text-muted); max-width: 580px; margin: 0 auto 2.5rem; line-height: 1.7; }
+        .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .btn-primary { background: var(--gradient); color: white; padding: 0.85rem 2rem; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 1rem; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem; border: none; cursor: pointer; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(220,38,38,0.3); }
+        .btn-secondary { background: transparent; color: var(--text); padding: 0.85rem 2rem; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 1rem; border: 1px solid var(--card-border); transition: all 0.2s; }
+        .btn-secondary:hover { border-color: var(--text-muted); background: rgba(255,255,255,0.03); }
+
+        /* Trust bar */
+        .trust-bar { display: flex; justify-content: center; gap: 3rem; margin-top: 4rem; flex-wrap: wrap; }
+        .trust-item { text-align: center; }
+        .trust-number { font-size: 1.8rem; font-weight: 800; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .trust-label { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+        /* Sections */
+        section { padding: 6rem 2rem; }
+        .section-label { text-transform: uppercase; font-size: 0.78rem; font-weight: 700; color: var(--red); letter-spacing: 0.1em; margin-bottom: 0.75rem; }
+        .section-title { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1rem; }
+        .section-desc { color: var(--text-muted); font-size: 1.05rem; max-width: 600px; line-height: 1.7; }
+        .section-header { text-align: center; max-width: 700px; margin: 0 auto 4rem; }
+        .section-header .section-desc { margin: 0 auto; }
+
+        /* Services */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+        .service-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 2rem; transition: all 0.3s; }
+        .service-card:hover { border-color: rgba(220,38,38,0.3); transform: translateY(-4px); }
+        .service-icon { width: 48px; height: 48px; background: rgba(220,38,38,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.25rem; }
+        .service-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.6rem; }
+        .service-card p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; }
+        .service-tag { display: inline-block; background: rgba(220,38,38,0.08); color: var(--red); font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 4px; margin-top: 0.75rem; }
+
+        /* About */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1000px; margin: 0 auto; align-items: center; }
+        .about-photo { width: 100%; aspect-ratio: 1; background: var(--card); border-radius: 20px; border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+        .about-text h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem; }
+        .about-text p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1rem; }
+        .about-stats { display: flex; gap: 2rem; margin-top: 1.5rem; }
+        .about-stat { }
+        .about-stat-num { font-size: 1.5rem; font-weight: 800; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .about-stat-label { font-size: 0.8rem; color: var(--text-muted); }
+
+        /* Process */
+        .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; }
+        .process-step { text-align: center; padding: 1.5rem; }
+        .step-number { font-size: 2.8rem; font-weight: 900; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; }
+        .process-step h3 { font-size: 1.05rem; font-weight: 700; margin: 0.75rem 0 0.5rem; }
+        .process-step p { color: var(--text-muted); font-size: 0.88rem; }
+
+        /* Contact Form */
+        .contact-section { background: var(--darker); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1000px; margin: 0 auto; }
+        .contact-info h2 { font-size: 2rem; font-weight: 800; margin-bottom: 1rem; }
+        .contact-info p { color: var(--text-muted); font-size: 1rem; line-height: 1.7; margin-bottom: 2rem; }
+        .contact-detail { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; color: var(--text-muted); font-size: 0.95rem; }
+        .contact-detail-icon { width: 36px; height: 36px; background: rgba(220,38,38,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+        .contact-form { background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 2rem; }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--text); }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 0.75rem 1rem; background: var(--darker); border: 1px solid var(--card-border); border-radius: 8px; color: var(--text); font-family: inherit; font-size: 0.92rem; transition: border-color 0.2s; outline: none; }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--red); }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-group select { appearance: none; cursor: pointer; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-submit { width: 100%; padding: 0.85rem; font-size: 1rem; }
+        .form-note { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.75rem; text-align: center; }
+
+        /* Footer */
+        footer { border-top: 1px solid var(--card-border); padding: 3rem 2rem; }
+        .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .footer-logo { font-weight: 800; font-size: 1.1rem; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .footer-text { color: var(--text-muted); font-size: 0.83rem; }
+        .footer-links { display: flex; gap: 1.5rem; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; }
+        .footer-links a:hover { color: var(--text); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav { padding: 0.75rem 1rem; }
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+            .trust-bar { gap: 1.5rem; }
+            .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-inner { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#" class="logo">Red Canyon Labs</a>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="nav-cta">Free Consultation</a>
+        <button class="hamburger" onclick="document.querySelector('.nav-links').style.display=document.querySelector('.nav-links').style.display==='flex'?'none':'flex'">&#9776;</button>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge"><span class="badge-dot"></span> Southern Utah's Tech Partner</div>
+            <h1>Websites, apps &amp; AI that <span class="gradient">grow your business</span></h1>
+            <p class="hero-sub">We build high-performance digital experiences for businesses in St. George, Southern Utah, and beyond. From custom websites to AI-powered workflows &mdash; technology that actually moves the needle.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">Get a Free Quote &#8594;</a>
+                <a href="#services" class="btn-secondary">What We Build</a>
+            </div>
+            <div class="trust-bar">
+                <div class="trust-item">
+                    <div class="trust-number">12+</div>
+                    <div class="trust-label">Years Experience</div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-number">$39M+</div>
+                    <div class="trust-label">In Client Exits</div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-number">&lt;1s</div>
+                    <div class="trust-label">Load Times</div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-number">100%</div>
+                    <div class="trust-label">Custom Built</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+        <div class="section-header">
+            <div class="section-label">Services</div>
+            <h2 class="section-title">Everything your business needs to win online</h2>
+            <p class="section-desc">Full-stack development from a team that's built products used by thousands and raised millions.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">&#127912;</div>
+                <h3>Custom Websites</h3>
+                <p>Beautiful, responsive websites that load fast and convert visitors into customers. No templates &mdash; every pixel is crafted for your brand.</p>
+                <span class="service-tag">From $2,500</span>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#9889;</div>
+                <h3>Web Applications</h3>
+                <p>Full-stack web apps built with modern frameworks. Dashboards, portals, SaaS products &mdash; whatever your business demands.</p>
+                <span class="service-tag">React &bull; Rails &bull; Node</span>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#128241;</div>
+                <h3>Mobile Apps</h3>
+                <p>Cross-platform mobile apps that feel native on iOS and Android. From concept to App Store, we handle the full lifecycle.</p>
+                <span class="service-tag">React Native &bull; Expo</span>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#129302;</div>
+                <h3>AI Workflows &amp; Agents</h3>
+                <p>Automate your business with AI. Custom chatbots, intelligent document processing, AI agents that work 24/7. We make AI practical, not theoretical.</p>
+                <span class="service-tag">LLMs &bull; Automation &bull; Agents</span>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#128640;</div>
+                <h3>E-Commerce</h3>
+                <p>Online stores that sell. Custom Shopify builds, headless commerce, payment integration &mdash; optimized for conversions and scale.</p>
+                <span class="service-tag">Shopify &bull; Stripe &bull; Custom</span>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#128202;</div>
+                <h3>SEO &amp; Performance</h3>
+                <p>Get found on Google. Technical SEO, Core Web Vitals optimization, analytics setup &mdash; data-driven growth for local and national reach.</p>
+                <span class="service-tag">Local SEO &bull; Analytics</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" style="background: var(--darker);">
+        <div class="about-grid">
+            <div class="about-photo">&#128104;&#8205;&#128187;</div>
+            <div class="about-text">
+                <div class="section-label">About</div>
+                <h3>Built by a CTO who's done it at scale</h3>
+                <p>Red Canyon Labs is led by <strong>James Watling</strong>, a seasoned technology leader with over 12 years building products that people actually use.</p>
+                <p>As Founding CTO of EarlyDay (acquired by Wonderschool), James secured over $4M in funding and built high-performing remote teams. He's contributed to multiple successful exits and fundraising rounds totaling over $39M across startups including Hub Token and KarmaCheck.</p>
+                <p>Now based in St. George, Utah, James is focused on bringing Silicon Valley-level technology to local businesses &mdash; specializing in Ruby on Rails, React, cloud infrastructure, and cutting-edge AI integration.</p>
+                <div class="about-stats">
+                    <div class="about-stat">
+                        <div class="about-stat-num">3</div>
+                        <div class="about-stat-label">Successful Exits</div>
+                    </div>
+                    <div class="about-stat">
+                        <div class="about-stat-num">$39M+</div>
+                        <div class="about-stat-label">Raised / Exited</div>
+                    </div>
+                    <div class="about-stat">
+                        <div class="about-stat-num">12+</div>
+                        <div class="about-stat-label">Years in Tech</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process">
+        <div class="section-header">
+            <div class="section-label">How We Work</div>
+            <h2 class="section-title">Simple. Transparent. No surprises.</h2>
+            <p class="section-desc">No bloated timelines or mystery invoices. You'll know exactly what's happening at every step.</p>
+        </div>
+        <div class="process-grid">
+            <div class="process-step">
+                <div class="step-number">01</div>
+                <h3>Free Consultation</h3>
+                <p>We learn your business, goals, and budget. You get honest advice &mdash; even if the answer is "you don't need us."</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">02</div>
+                <h3>Proposal &amp; Design</h3>
+                <p>Clear scope, fixed pricing, and interactive mockups you can click through before we write any code.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">03</div>
+                <h3>Build &amp; Iterate</h3>
+                <p>Weekly progress demos. You see your project come to life in real-time with unlimited revisions.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">04</div>
+                <h3>Launch &amp; Support</h3>
+                <p>Go live with confidence. We handle hosting, monitoring, and ongoing support so you can focus on your business.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-section">
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="section-label">Get In Touch</div>
+                <h2>Let's build something great together</h2>
+                <p>Whether you need a simple website or a complex AI-powered platform, we'd love to hear about your project. Free consultation, no obligations.</p>
+                <div class="contact-detail">
+                    <div class="contact-detail-icon">&#128205;</div>
+                    <span>St. George, Utah &mdash; Serving all of Southern Utah &amp; beyond</span>
+                </div>
+                <div class="contact-detail">
+                    <div class="contact-detail-icon">&#9993;</div>
+                    <span>hello@redcanyonlabs.com</span>
+                </div>
+                <div class="contact-detail">
+                    <div class="contact-detail-icon">&#128337;</div>
+                    <span>Usually respond within a few hours</span>
+                </div>
+            </div>
+            <form class="contact-form" id="contactForm" action="https://formspree.io/f/placeholder" method="POST">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="John Smith">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="john@company.com">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone" placeholder="(435) 555-1234">
+                </div>
+                <div class="form-group">
+                    <label for="service">What do you need?</label>
+                    <select id="service" name="service">
+                        <option value="">Select a service...</option>
+                        <option value="website">Custom Website</option>
+                        <option value="webapp">Web Application</option>
+                        <option value="mobile">Mobile App</option>
+                        <option value="ai">AI Workflow / Automation</option>
+                        <option value="ecommerce">E-Commerce Store</option>
+                        <option value="seo">SEO &amp; Performance</option>
+                        <option value="other">Something Else</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Tell us about your project *</label>
+                    <textarea id="message" name="message" required placeholder="What are you looking to build? Any timeline or budget in mind?"></textarea>
+                </div>
+                <button type="submit" class="btn-primary form-submit">Send Message &#8594;</button>
+                <p class="form-note">Free consultation &bull; No spam, ever &bull; Response within 24 hours</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <div class="footer-logo">Red Canyon Labs</div>
+                <p class="footer-text">Web Development &amp; AI Solutions &bull; St. George, Utah</p>
+            </div>
+            <div class="footer-links">
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#process">Process</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p class="footer-text">&copy; 2026 Red Canyon Labs LLC. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const form = e.target;
+        const data = new FormData(form);
+        const btn = form.querySelector('button[type=submit]');
+        btn.textContent = 'Sending...';
+        btn.disabled = true;
+
+        fetch(form.action, {
+            method: 'POST',
+            body: data,
+            headers: { 'Accept': 'application/json' }
+        }).then(r => {
+            if (r.ok) {
+                form.innerHTML = '<div style="text-align:center;padding:3rem 1rem"><h3 style="margin-bottom:1rem">Message sent! &#127881;</h3><p style="color:var(--text-muted)">Thanks for reaching out. We\'ll get back to you within 24 hours.</p></div>';
+            } else {
+                btn.textContent = 'Send Message \u2192';
+                btn.disabled = false;
+                alert('Something went wrong. Please email us directly at hello@redcanyonlabs.com');
+            }
+        }).catch(() => {
+            btn.textContent = 'Send Message \u2192';
+            btn.disabled = false;
+            alert('Something went wrong. Please email us directly at hello@redcanyonlabs.com');
+        });
+    });
+    </script>
+</body>
+</html>
